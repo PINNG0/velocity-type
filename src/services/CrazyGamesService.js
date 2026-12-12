@@ -3,7 +3,7 @@ import { Logger } from './Logger.js';
 const SDK_URL = 'https://sdk.crazygames.com/crazygames-sdk-v3.js';
 
 // Integração com o SDK da CrazyGames (HTML5 v3). 100% opcional: fora da plataforma tudo vira "não faz nada".
-// - Só carrega o script quando o jogo roda na CrazyGames (ou com ?useLocalSdk=true), nunca em outros hosts.
+// - Carrega o script oficial em qualquer host e só usa o SDK se `environment` não for "disabled" (?sdk=off desliga).
 // - Chama gameplayStart/Stop, loadingStart/Stop, happytime; respeita muteAudio e o locale do usuário.
 export class CrazyGamesService {
     static state = { available: false, environment: 'disabled', playing: false, initialized: false };
@@ -12,15 +12,11 @@ export class CrazyGamesService {
     static get sdk() { return globalThis.window?.CrazyGames?.SDK ?? null; }
     static get active() { return this.state.available; }
 
-    // Está rodando dentro da CrazyGames (iframe do CDN deles) ou em teste local do SDK?
+    // O script oficial é carregado em qualquer host (a documentação pede assim: ele mesmo se desativa fora da plataforma e
+    // `environment` fica "disabled"). A heurística por domínio falharia se o jogo rodasse em outro domínio da CDN deles.
+    // Para desligar em testes: ?sdk=off
     static shouldLoad(win = globalThis.window) {
-        try {
-            const host = String(win?.location?.hostname ?? '');
-            const search = String(win?.location?.search ?? '');
-            const ancestors = [...(win?.location?.ancestorOrigins ?? [])].join(' ');
-            const referrer = String(win?.document?.referrer ?? globalThis.document?.referrer ?? '');
-            return /crazygames/i.test(`${host} ${ancestors} ${referrer}`) || /[?&]useLocalSdk=true/.test(search);
-        } catch { return false; }
+        try { return !/[?&]sdk=off/.test(String(win?.location?.search ?? '')); } catch { return true; }
     }
 
     static loadScript(timeoutMs) {
@@ -41,7 +37,7 @@ export class CrazyGamesService {
     static async init({ timeoutMs = 4000, win = globalThis.window } = {}) {
         if (this.state.initialized) return this.state.available;
         this.state.initialized = true;
-        if (!this.shouldLoad(win)) { Logger.info('crazygames', 'fora da plataforma: SDK não carregado'); return false; }
+        if (!this.shouldLoad(win)) { Logger.info('crazygames', 'SDK desligado (?sdk=off)'); return false; }
         try {
             if (!(await this.loadScript(timeoutMs)) || !this.sdk) throw new Error('script do SDK indisponível');
             await Promise.race([this.sdk.init(), new Promise((_, reject) => setTimeout(() => reject(new Error('timeout ao iniciar o SDK')), timeoutMs))]);

@@ -60,9 +60,18 @@ export class SettingsService {
     return this.normalizeForTyping(text, rules, isCode, true);
   }
 
+  // Pontuação tipográfica (’ “ ” – — … e espaços especiais) vira ASCII, no texto E no que o jogador digita:
+  // a maioria dos teclados só gera ' " - e "...", e o corretor de alguns sistemas gera os curvos.
+  static foldTypography(text) {
+    return String(text)
+      .replace(/[\u2018\u2019\u02BC]/g, "'").replace(/[\u201C\u201D\u201E]/g, '"')
+      .replace(/[\u2013\u2014\u2212]/g, '-').replace(/\u2026/g, '...')
+      .replace(/[\u00A0\u2009\u202F]/g, ' ');
+  }
   static normalizeForTyping(text, rules, isCode, preserveTrailingSpace) {
     let value = String(text);
     if (!isCode) {
+      value = this.foldTypography(value);
       if (!rules.accents) value = value.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
       if (!rules.punctuation) value = value.replace(/[.,;:!?¿¡…“”"'()\[\]{}—–-]/g, '');
       if (!rules.numbersExact) value = value.replace(/\d+/g, '');

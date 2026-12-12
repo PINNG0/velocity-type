@@ -325,4 +325,8 @@ export const pt = {
     "rules.auto": "Dificuldade automática",
     "rules.autoHint": "Ajusta o nível sozinha conforme seus resultados.",
     "diff.auto": "Automática ({level})",
+    "dialog.ok": "OK",
+    "dialog.cancel": "Cancelar",
+    "records.clearTitle": "Limpar histórico?",
+    "hist.detailsTitle": "Detalhes da corrida",
 };

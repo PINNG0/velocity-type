@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0-beta.12
+Finalização da beta (detalhes e evidências em `docs/BETA12_REPORT.md`).
+- **Equilíbrio das corridas:** a dificuldade agora muda de fato o resultado (vence-se a partir de ~32/45/62/82 WPM no Fácil/Normal/Difícil/Expert); o rival Nova ficou mais lento para a subida de posições ser gradual. Fórmula do jogador intacta.
+- **Digitação:** aspas, apóstrofos, travessões e reticências tipográficos viram ASCII (texto e digitação); 2 frases com apóstrofo curvo corrigidas; testes garantem que toda frase é concluível com qualquer combinação de regras e só usa caracteres digitáveis.
+- **CrazyGames:** SDK oficial carregado em qualquer host (desativa-se sozinho fora da plataforma); pausa por troca de aba não chama `gameplayStop`; Espaço/setas não rolam a página.
+- **Janela de confirmação própria** no lugar de `confirm()`/`alert()` nativos (bloqueáveis em iframe).
+- **Testes novos:** equilíbrio, auditoria de digitação, estabilidade (50 corridas, 400 resultados, recuperação de dados corrompidos), rolagem, janela de confirmação.
+- README: versão do Node corrigida (Vite 7).
+
 ## 0.3.0-beta.11
 - **`npm run cleanup`:** remove os restos de versões anteriores que sobram quando um zip novo é extraído por cima de uma pasta antiga (módulos-esqueleto do modelo inicial, `EventBus.js`, `public/assets`, dados de modelo). `npm run cleanup -- --dry-run` só lista.
 - **`npm run verify` mais claro:** avisa quando há arquivos antigos e, se um teste falhar, mostra apenas os testes que falharam com a mensagem de erro (antes cortava o final da saída, onde o erro aparece).

@@ -13,6 +13,9 @@
 ## Manual (ambiente novo: `npm ci && npm run build && npm run preview`)
 - [ ] **Jogar rápido** larga a corrida em 1 clique; **Iniciar corrida** abre a preparação e só **Começar corrida** larga
 - [ ] Distâncias 1/2/5 km e níveis Fácil/Normal/Difícil/Expert; dificuldade automática liga/desliga e lembra o nível
+- [ ] Equilíbrio: um digitador de ~35 WPM consegue vencer o Fácil e perde para o Expert; um de ~90 WPM vence o Expert
+- [ ] Limpar histórico e ver detalhes de uma corrida abrem a janela do jogo (nenhum diálogo nativo do navegador)
+- [ ] Espaço e setas nunca rolam a página (testar com o foco fora do campo de digitação)
 - [ ] Corrida completa: contagem em semáforo, largada, turbo no combo 25, tropeço ao errar, pausa (ESC/Tab/botão/aba oculta/sair da tela cheia), retomada, chegada, resultados com XP
 - [ ] Menus só pelo teclado: ↑ ↓ ← → Enter ESC; durante a corrida nada é interceptado
 - [ ] Garagem (bloqueio por nível, equipar), histórico (tabela), progressão (reinício dos desafios), configurações (áudio, interface, desempenho)

@@ -14,6 +14,7 @@
 | `StorageService` | **Único** acesso a `localStorage` (ou ao módulo Data da CrazyGames). Isola valores corrompidos. | — |
 | `BackupService` | Exportar/importar o save completo. | — |
 | `CrazyGamesService` | SDK da plataforma (só carrega dentro dela): gameplay start/stop, mute, locale, dados. | — |
+| `Dialog` | Janela de confirmação/informação do jogo (substitui `confirm`/`alert`, que podem ser bloqueados em iframe); foco preso, ESC/Tab. | — |
 | `I18n` | `t(chave, params)`, idioma do navegador, `data-i18n` no HTML. | — |
 
 ## Iniciar uma corrida
@@ -25,7 +26,7 @@ Iniciar corrida → preparação → Começar corrida ┘
 ```
 
 - Distâncias: **Curta 1000 m, Média 2000 m, Longa 5000 m** (`config/RaceModes.js`; ids antigos migram).
-- Dificuldade: Fácil / Normal / Difícil / Expert, ou **automática** (`AdaptiveDifficultyService`: ajusta o nível pelo histórico; o último nível manual é lembrado).
+- Dificuldade: Fácil / Normal / Difícil / Expert, ou **automática**; o ritmo dos rivais por nível (`RaceSetup.rivalPaceFactor`) é calibrado por simulação (vence-se a partir de ~32/45/62/82 WPM) e protegido por `tests/balance.test.js` (`AdaptiveDifficultyService`: ajusta o nível pelo histórico; o último nível manual é lembrado).
 - **Definem a corrida** (tela de preparação): distância, dificuldade, temas, modo de erro, regras de digitação.
 - **Gerais** (Configurações): áudio, teclas, idioma, nome do piloto, reduzir movimento, qualidade visual; pintura na Garagem.
 

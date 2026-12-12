@@ -647,3 +647,18 @@ html[data-motion="reduced"] .hit::after { animation: hit-vignette .25s ease-out 
 
 .chip.dim { opacity: .55; }
 .auto-row { grid-column: 2; margin-top: 10px; border-bottom: 0; padding-bottom: 0; }
+
+/* o jogo ocupa a janela e nunca rola (Espaço/setas não devem mover a página) */
+html, body { overscroll-behavior: none; }
+
+/* janela de confirmação/detalhes do jogo (substitui confirm/alert nativos) */
+.dialog { position: fixed; inset: 0; z-index: 900; display: grid; place-items: center; padding: 20px; background: rgba(3, 4, 8, .78); backdrop-filter: blur(4px); }
+.dialog[hidden] { display: none; }
+.dialog-card { width: min(460px, 100%); max-height: 86vh; overflow-y: auto; padding: 22px 24px; border: 1px solid rgba(255, 255, 255, .14); border-radius: 16px; background: rgba(12, 14, 21, .97); box-shadow: 0 24px 80px rgba(0, 0, 0, .6); text-align: left; }
+.dialog.danger .dialog-card { border-color: rgba(255, 31, 75, .7); }
+.dialog-card h2 { margin: 0 0 12px; font-size: 20px; letter-spacing: .04em; }
+.dialog-body p { margin: 0 0 6px; font-size: 14px; color: #cbd4e1; line-height: 1.4; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.dialog-actions button[hidden] { display: none; }
+.dialog-actions .primary-button { padding: 12px 22px; color: #fff; background: linear-gradient(90deg, #ff1f4b, #b3002a); box-shadow: none; }
+.dialog-actions button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(255, 31, 75, .55); }

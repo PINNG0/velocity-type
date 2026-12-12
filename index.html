@@ -12,6 +12,13 @@
 <body>
 <a class="skip-link" href="#start-race-button" data-i18n="a11y.skip">Ir para o início da corrida</a>
 <div id="sr-announcer" class="sr-only" role="status" aria-live="polite"></div>
+<div id="dialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="dialog-body" hidden>
+    <div class="dialog-card">
+        <h2 id="dialog-title"></h2>
+        <div id="dialog-body" class="dialog-body"></div>
+        <div class="dialog-actions"><button id="dialog-cancel" class="secondary-button" type="button" data-i18n="dialog.cancel">Cancelar</button><button id="dialog-confirm" class="primary-button" type="button" data-i18n="dialog.ok">OK</button></div>
+    </div>
+</div>
 <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
 <noscript><p style="padding:24px;color:#fff">Velocity Type needs JavaScript enabled. / O Velocity Type precisa de JavaScript habilitado.</p></noscript>
 <main id="app" class="game-shell">

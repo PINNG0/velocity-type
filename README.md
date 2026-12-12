@@ -23,7 +23,7 @@ npm run build        # gera dist/ (funciona em qualquer subpasta: base './')
 npm run preview      # serve o dist/ localmente
 ```
 
-Requer Node 18+. Depuração no navegador: `velocityType.logs()` no console.
+Requer Node `^20.19` ou `>=22.12` (exigência do Vite 7). Depuração no navegador: `velocityType.logs()` no console.
 
 ## Estrutura
 
@@ -39,7 +39,7 @@ src/
   i18n/          dicionários pt/en
 public/data/     frases do jogo (words/phrases.json)
 docs/            arquitetura, checklist da beta, CrazyGames, notas de versão
-tests/           ~180 testes (domínio, UI com DOM simulado, simulação aleatória, conformidade)
+tests/           ~200 testes (domínio, equilíbrio das corridas, digitação, UI com DOM simulado, simulação aleatória, estabilidade, conformidade)
 ```
 
 ## Documentação

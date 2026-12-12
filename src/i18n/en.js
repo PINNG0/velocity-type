@@ -325,4 +325,8 @@ export const en = {
     "rules.auto": "Automatic difficulty",
     "rules.autoHint": "Adjusts the level by itself based on your results.",
     "diff.auto": "Automatic ({level})",
+    "dialog.ok": "OK",
+    "dialog.cancel": "Cancel",
+    "records.clearTitle": "Clear history?",
+    "hist.detailsTitle": "Race details",
 };

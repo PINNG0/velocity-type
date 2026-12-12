@@ -23,7 +23,9 @@ export function makeElement(id = '') {
             toggle(c, force) { const on = force === undefined ? !this.set.has(c) : force; on ? this.set.add(c) : this.set.delete(c); return on; },
             contains(c) { return this.set.has(c); }
         },
-        addEventListener(name, fn) { (listeners[name] ??= []).push(fn); }, removeEventListener() {},
+        addEventListener(name, fn) { (listeners[name] ??= []).push(fn); },
+        removeEventListener(name, fn) { const list = listeners[name]; const i = list ? list.indexOf(fn) : -1; if (i >= 0) list.splice(i, 1); },
+        listenerCount() { return Object.values(listeners).reduce((n, list) => n + list.length, 0); },
         dispatch(name, extra = {}) { (listeners[name] || []).forEach(fn => fn({ target: el, preventDefault() {}, ...extra })); },
         click() { el.dispatch('click'); }, focus() {}, blur() {}, remove() { const p = el.parentNode; if (p) p.children.splice(p.children.indexOf(el), 1); }, matches: () => false,
         setAttribute(k, v) { el.attrs[k] = String(v); }, getAttribute: k => el.attrs[k],
@@ -61,19 +63,20 @@ export function installFakeDom() {
         hidden: false, body: makeElement('body'), documentElement: makeElement('html'), activeElement: null,
         getElementById: id => elements.get(id) ?? null,
         querySelectorAll: selector => selector === '[data-content-category]' ? topics : selector === '[data-i18n]' ? i18n.text : selector === '[data-i18n-attr]' ? i18n.attr : (selector.startsWith('[data-') && i18n.groups[selector.slice(1, -1)]) || [],
-        createElement: () => makeElement(), addEventListener(type, fn) { (docListeners[type] ??= []).push(fn); }, removeEventListener() {}
+        createElement: () => makeElement(), addEventListener(type, fn) { (docListeners[type] ??= []).push(fn); }, removeEventListener(type, fn) { const list = docListeners[type]; const i = list ? list.indexOf(fn) : -1; if (i >= 0) list.splice(i, 1); }
     };
     const i18n = i18nElements();
     const docListeners = {};
     const alerts = [];
     globalThis.document = documentStub;
-    globalThis.window = { addEventListener() {}, confirm: () => true, alert: m => alerts.push(m) };
+    globalThis.window = { addEventListener() {}, confirm() { throw new Error('confirm() nativo não pode ser usado'); }, alert() { throw new Error('alert() nativo não pode ser usado'); } };
     globalThis.requestAnimationFrame = cb => { cb(0); return 1; };
     return {
         el: id => elements.get(id), elements, topics, alerts, i18n,
+        documentListeners: () => Object.values(docListeners).reduce((n, list) => n + list.length, 0),
         // simula um clique em um elemento do menu por delegação (target.closest(seletor) → dataset)
         click(selector, dataset = {}) { elements.get('main-menu').dispatch('click', { target: { closest: s => (s === selector ? { dataset, disabled: false } : null) } }); },
-        key(key, extra = {}) { const event = { key, prevented: false, defaultPrevented: false, preventDefault() { this.prevented = true; }, stopPropagation() {}, ...extra }; for (const fn of docListeners.keydown ?? []) fn(event); return event; },
+        key(key, extra = {}) { const event = { key, prevented: false, defaultPrevented: false, preventDefault() { this.prevented = true; this.defaultPrevented = true; }, stopPropagation() {}, ...extra }; for (const fn of docListeners.keydown ?? []) fn(event); return event; },
         restore() {
             for (const [k, v] of Object.entries({ document: saved.document, window: saved.window, requestAnimationFrame: saved.raf })) {
                 if (v === undefined) delete globalThis[k]; else globalThis[k] = v;

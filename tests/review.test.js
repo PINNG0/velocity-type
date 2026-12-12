@@ -214,7 +214,7 @@ test('teclado: sem menu visível (corrida) nada é interceptado; menus, resultad
         await c.startRace();
         assert.equal(c.state.phase, GamePhase.RACING);
         assert.equal(t.ui.navContainer(), null, 'na corrida não há contêiner de navegação');
-        for (const key of ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', 'Home', 'End']) assert.equal(t.dom.key(key).prevented, false, `${key} livre durante a corrida`);
+        for (const key of ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', 'Home', 'End']) assert.equal(t.dom.key(key, { target: { tagName: 'INPUT' } }).prevented, false, `${key} livre durante a corrida (foco no campo de digitação)`);
         c.togglePause();
         assert.equal(t.ui.navContainer(), t.dom.el('pause-overlay'), 'na pausa as setas escolhem entre continuar e sair');
         c.resumeRace();

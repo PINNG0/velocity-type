@@ -45,6 +45,7 @@ function checkInvariants(t, step, last) {
     if ([GamePhase.RACING, GamePhase.PAUSED, GamePhase.COUNTDOWN].includes(phase)) assert.equal(screens[0], 'race-screen', `${where}: fase ${phase}`);
     if (phase === GamePhase.MENU) assert.equal(screens[0], 'main-menu', `${where}: fase menu`);
     if (phase === GamePhase.FINISHED) assert.equal(screens[0], 'results-screen', `${where}: fase final`);
+    assert.equal(t.dom.el('dialog').hidden, true, `${where}: janela de confirmação não pode ficar aberta`);
     const s = SettingsService.load();
     assert.ok(RaceModes[s.mode], `${where}: modo ${s.mode}`);
     assert.ok(['adaptive', 'easy', 'medium', 'hard', 'very-hard'].includes(s.difficulty), `${where}: dificuldade ${s.difficulty}`);
@@ -82,6 +83,7 @@ for (const seed of [1, 7, 42, 2026]) {
                     else if (roll < 0.63) { last = 'nome'; const el = t.dom.el('pilot-name'); el.value = pick(['', 'Ana', '<b>x</b>', 'um nome muito comprido com mais de dezesseis letras', '  espaço  ']); el.dispatch('input'); }
                     else if (roll < 0.67) { last = 'volume'; const el = t.dom.el('volume-slider'); el.value = String(Math.floor(random() * 101)); el.dispatch('input'); }
                     else if (roll < 0.70) { last = 'som'; const el = t.dom.el('sound-toggle'); el.checked = random() < 0.5; el.dispatch('change'); }
+                    else if (roll < 0.715) { last = 'limpar histórico'; t.dom.el('clear-records-button').click(); t.dom.el('dialog').dispatch('click', { target: { id: pick(['dialog-cancel', 'dialog-confirm']) } }); await new Promise(r => setTimeout(r, 0)); }
                     else if (roll < 0.73) { last = 'movimento'; const el = t.dom.el('reduce-motion'); el.checked = random() < 0.5; el.dispatch('change'); }
                     else if (roll < 0.83) { last = 'teclado'; t.dom.key(pick(['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'Home', 'End', 'Enter', 'Escape', 'a'])); }
                     else if (roll < 0.91) { last = 'jogar rápido'; t.dom.el('quick-play-button').click(); await new Promise(r => setTimeout(r, 2)); }
@@ -96,7 +98,7 @@ for (const seed of [1, 7, 42, 2026]) {
                     else if (roll < 0.74) { last = 'pausa'; t.dom.key(pick(['Escape', 'Tab'])); }
                     else if (roll < 0.80) { last = 'aba oculta'; globalThis.document.hidden = true; c.visibilityHandler(); globalThis.document.hidden = false; }
                     else if (roll < 0.84) { last = 'tela cheia'; globalThis.document.fullscreenElement = null; c.fullscreenHandler(); }
-                    else if (roll < 0.88) { last = 'setas na corrida'; const ev = t.dom.key(pick(['ArrowUp', 'ArrowDown', 'Enter'])); if (c.state.phase === GamePhase.RACING) assert.equal(ev.prevented, false, 'setas nunca interceptadas durante a corrida'); }
+                    else if (roll < 0.88) { last = 'setas na corrida'; const ev = t.dom.key(pick(['ArrowUp', 'ArrowDown', 'Enter']), { target: { tagName: 'INPUT' } }); if (c.state.phase === GamePhase.RACING) assert.equal(ev.prevented, false, 'setas nunca interceptadas durante a corrida'); }
                     else if (roll < 0.93) { last = 'menu'; c.returnToMenu(); }
                     else { last = 'autoplay'; for (let i = 0; i < 700 && c.state.phase === GamePhase.RACING; i++) { if (i % 3 === 0) { input.value = c.typingQueue.currentText; c.handleTyping(input.value); } c.update(0.05); } }
                 } else if (phase === GamePhase.FINISHED) {

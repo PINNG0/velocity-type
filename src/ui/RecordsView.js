@@ -11,8 +11,8 @@ const topics = r => (r.categories || []).map(c => t(`topics.${c}`, null, c)).joi
 
 // Histórico de corridas: listas, estatísticas, exportação, importação e limpeza.
 export class RecordsView {
-    constructor(elements, { escape, notify, onDataChanged }) {
-        this.el = elements; this.escape = escape; this.notify = notify; this.onDataChanged = onDataChanged;
+    constructor(elements, { escape, notify, onDataChanged, dialog }) {
+        this.el = elements; this.escape = escape; this.notify = notify; this.onDataChanged = onDataChanged; this.dialog = dialog;
     }
 
     bind() {
@@ -51,8 +51,9 @@ export class RecordsView {
         if (el.menuRecordsPanel && !el.menuRecordsPanel.hidden) this.renderMenuRecords();
     }
 
-    clearRecords() {
-        if (!window.confirm(t('records.confirmClear'))) return;
+    async clearRecords() {
+        const confirmed = await this.dialog.confirm({ title: t('records.clearTitle'), body: t('records.confirmClear'), confirmLabel: t('records.clear'), danger: true });
+        if (!confirmed) return;
         StorageService.clearHistory();
         this.renderMenuRecords(); this.renderRecords();
         this.notify(t('records.cleared'), 'info');
@@ -108,21 +109,26 @@ export class RecordsView {
             <tbody>${shown.map((r, i) => `<tr tabindex="0" class="${Number(r.wpm || 0) === bestWpm && bestWpm > 0 ? 'best' : ''}${Number(r.position) === 1 ? ' won' : ''}" data-menu-record-index="${i}">
                 <td>${i + 1}</td><td>${new Date(r.date || Date.now()).toLocaleDateString(locale)}</td><td>${e(mode(r))}</td><td>${e(difficulty(r))}</td>
                 <td><b>${Math.round(r.wpm || 0)}</b></td><td>${Math.round((r.accuracy || 0) * 100)}%</td><td>${e(r.position || '?')}º</td></tr>`).join('')}</tbody></table>` : `<p class="records-empty">${t('records.empty')}</p>`;
-        const showDetails = r => {
-            const rules = r.rules || {};
-            window.alert([
+        const showDetails = r => this.showRecordDetails(r);
+        this.el.menuRecordsList.querySelectorAll('[data-menu-record-index]').forEach(row => {
+            const open = () => showDetails(shown[Number(row.dataset.menuRecordIndex)]);
+            row.addEventListener('click', open);
+            row.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); } });
+        });
+    }
+
+    showRecordDetails(r) {
+        const rules = r.rules || {};
+        return this.dialog.info({
+            title: t('hist.detailsTitle'),
+            lines: [
                 t('rd.position', { v: r.position || '?' }), t('rd.time', { v: Number(r.timeSeconds || 0).toFixed(1) }),
                 t('rd.wpm', { v: Math.round(r.wpm || 0) }), t('rd.accuracy', { v: Math.round((r.accuracy || 0) * 100) }),
                 t('rd.errors', { v: r.errors ?? 0 }), t('rd.combo', { v: r.bestCombo || 0 }),
                 t('rd.distance', { v: r.distance || 0 }), t('rd.difficulty', { v: difficulty(r) }),
                 t('rd.mode', { v: mode(r) }), t('rd.language', { v: lang(r) }), t('rd.topics', { v: topics(r) }),
                 t('rd.rules', { a: yesNo(rules.accents), p: yesNo(rules.punctuation), c: yesNo(rules.caseSensitive), n: yesNo(rules.numbersExact) })
-            ].join('\n'));
-        };
-        this.el.menuRecordsList.querySelectorAll('[data-menu-record-index]').forEach(row => {
-            const open = () => showDetails(shown[Number(row.dataset.menuRecordIndex)]);
-            row.addEventListener('click', open);
-            row.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); } });
+            ]
         });
     }
 

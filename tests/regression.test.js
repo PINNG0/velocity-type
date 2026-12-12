@@ -149,7 +149,7 @@ test('corrida completa por RaceSystem: jogador digitando bem vence o modo Sprint
 test('rivais ficam alcançáveis em todas as dificuldades (fator limitado)', () => {
     for (const speed of [0.1, 0.58, 0.96, 1.44, 1.8, 99]) {
         const setup = buildRaceSetup({ mode: 'long' }, GameConfig, { speed });
-        assert.ok(setup.opponentSpeedFactor >= 0.88 && setup.opponentSpeedFactor <= 1.18);
+        assert.ok(setup.opponentSpeedFactor >= 0.3 && setup.opponentSpeedFactor <= 2.0);
         assert.equal(setup.targetDistance, 5000);
         assert.ok(setup.raceConfig.opponents.every(o => o.skill <= 1));
     }

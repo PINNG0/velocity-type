@@ -12,6 +12,7 @@ import { RecordsView } from './RecordsView.js';
 import { ProgressionView } from './ProgressionView.js';
 import { MenuView } from './MenuView.js';
 import { KeyboardNav } from './KeyboardNav.js';
+import { Dialog } from './Dialog.js';
 import { SettingsService } from '../services/SettingsService.js';
 import { Logger } from '../services/Logger.js';
 import { resolveSkin } from '../config/Unlocks.js';
@@ -80,7 +81,10 @@ export class UIManager {
             escape: v => this.escape(v),
             getName: () => this.pilotName()
         });
+        this.dialog = new Dialog();
+        this.dialog.bind();
         this.recordsView = new RecordsView(this.elements, {
+            dialog: this.dialog,
             escape: v => this.escape(v),
             notify: (message, kind) => this.progressionView.toast(message, kind),
             onDataChanged: () => this.progressionView.renderMenu()
@@ -89,6 +93,7 @@ export class UIManager {
         this.progressionView.bind();
 
         this.bindSettings();
+        this.bindScrollGuard();
         this.keyboardNav = new KeyboardNav({ getContainer: () => this.navContainer() });
         this.keyboardNav.bind();
         this.menuView = new MenuView(this);
@@ -306,9 +311,24 @@ export class UIManager {
 
     onStartRace(cb) { this.elements.start.addEventListener('click', cb); this.elements.quickPlay?.addEventListener('click', cb); }
 
+    // Espaço e setas rolam a página por padrão; o jogo nunca deve rolar (exigência da CrazyGames).
+    // Campos de texto, seleção, controle deslizante e botões mantêm o comportamento nativo.
+    bindScrollGuard() {
+        document.addEventListener('keydown', event => {
+            const isArrow = event.key === 'ArrowUp' || event.key === 'ArrowDown' || event.key === 'ArrowLeft' || event.key === 'ArrowRight';
+            if (!isArrow && event.key !== ' ') return;
+            const target = event.target;
+            const tag = String(target?.tagName ?? '').toUpperCase();
+            if (tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'INPUT' || target?.isContentEditable) return;
+            if (event.key === ' ' && (tag === 'BUTTON' || tag === 'SUMMARY')) return; // Espaço aciona o botão
+            event.preventDefault();
+        });
+    }
+
     // Onde as setas atuam agora: pausa > resultados > menu (submenu ou início). Na corrida: nenhum (a digitação é livre).
     navContainer() {
         const e = this.elements;
+        if (this.dialog?.isOpen) return this.dialog.root; // a janela de confirmação tem prioridade
         if (e.pauseOverlay && !e.pauseOverlay.hidden) return e.pauseOverlay;
         if (this.screens.results && !this.screens.results.hidden) return this.screens.results;
         if (this.screens.menu && !this.screens.menu.hidden) {

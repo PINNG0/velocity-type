@@ -47,17 +47,26 @@ const cgWindow = sdk => ({ location: { hostname: 'game.crazygames.com', search: 
 test.beforeEach(() => { CrazyGamesService.reset(); StorageService.backend = null; });
 test.afterEach(() => { I18n.setLanguage('pt'); delete globalThis.window; });
 
-test('SDK só é carregado na CrazyGames (ou com ?useLocalSdk=true), nunca em outros hosts', async () => {
-    assert.equal(CrazyGamesService.shouldLoad({ location: { hostname: 'maria.github.io', search: '' } }), false);
-    assert.equal(CrazyGamesService.shouldLoad({ location: { hostname: 'localhost', search: '' } }), false);
-    assert.equal(CrazyGamesService.shouldLoad({ location: { hostname: 'localhost', search: '?useLocalSdk=true' } }), true);
-    assert.equal(CrazyGamesService.shouldLoad({ location: { hostname: 'x.game-files.crazygames.com', search: '' } }), true);
-    assert.equal(CrazyGamesService.shouldLoad({ location: { hostname: 'cdn.example.com', search: '', ancestorOrigins: ['https://www.crazygames.com'] } }), true);
-    globalThis.window = { location: { hostname: 'maria.github.io', search: '' }, document: { referrer: '' } };
-    assert.equal(await CrazyGamesService.init(), false);
-    assert.equal(CrazyGamesService.active, false);
+test('o SDK é carregado em qualquer host (a plataforma o desativa sozinha); ?sdk=off desliga; falhas não derrubam o jogo', async () => {
+    assert.equal(CrazyGamesService.shouldLoad({ location: { hostname: 'maria.github.io', search: '' } }), true);
+    assert.equal(CrazyGamesService.shouldLoad({ location: { hostname: 'cdn.qualquer-coisa.net', search: '?x=1' } }), true);
+    assert.equal(CrazyGamesService.shouldLoad({ location: { hostname: 'localhost', search: '?sdk=off' } }), false);
+    const injected = [];
+    const head = { appendChild: el => { injected.push(el); setTimeout(() => { globalThis.window.CrazyGames = { SDK: fakeSdk({ environment: 'disabled' }) }; el.onload(); }, 0); } };
+    const prevDocument = globalThis.document;
+    globalThis.document = { createElement: () => ({}), head };
+    try {
+        globalThis.window = { location: { hostname: 'maria.github.io', search: '' }, document: { referrer: '' } };
+        assert.equal(await CrazyGamesService.init(), false, 'ambiente disabled = sem integração');
+        assert.equal(injected.length, 1);
+        assert.equal(injected[0].src, 'https://sdk.crazygames.com/crazygames-sdk-v3.js');
+        assert.equal(CrazyGamesService.state.environment, 'disabled');
+    } finally { if (prevDocument === undefined) delete globalThis.document; else globalThis.document = prevDocument; }
     assert.doesNotThrow(() => { CrazyGamesService.gameplayStart(); CrazyGamesService.gameplayStop(); CrazyGamesService.happytime(); CrazyGamesService.loadingStart(); });
     assert.equal(CrazyGamesService.dataBackend(), null);
+    CrazyGamesService.reset();
+    globalThis.window = { location: { hostname: 'x', search: '' }, document: { referrer: '' } };
+    assert.equal(await CrazyGamesService.init({ timeoutMs: 20 }), false, 'sem rede/script o jogo segue sem SDK');
 });
 
 test('na CrazyGames: init, loading, gameplay start/stop idempotentes, happytime e locale', async () => {
@@ -144,6 +153,22 @@ async function bootController(platformCalls) {
     controller.initialize();
     return { controller, ui, dom, restore() { dom.restore(); storage.restore(); } };
 }
+
+test('pausa por troca de aba NÃO chama gameplayStop (a CrazyGames trata troca de foco); pausa do jogador chama', async () => {
+    const calls = [];
+    const t = await bootController(calls);
+    try {
+        const c = t.controller;
+        await c.startRace();
+        globalThis.document.hidden = true; c.visibilityHandler(); globalThis.document.hidden = false;
+        assert.equal(c.state.phase, GamePhase.PAUSED);
+        assert.deepEqual(calls, ['start'], 'sem stop na pausa automática');
+        c.resumeRace();
+        assert.deepEqual(calls, ['start'], 'retomada não repete start (já estava ativo)');
+        c.togglePause();
+        assert.deepEqual(calls, ['start', 'stop'], 'pausa do jogador para o gameplay');
+    } finally { t.restore(); }
+});
 
 test('eventos de gameplay: início, pausa (ESC/Tab/sair da tela cheia), retomada, fim e menu', async () => {
     const calls = [];

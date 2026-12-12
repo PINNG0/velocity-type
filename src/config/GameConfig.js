@@ -23,7 +23,7 @@ export const GameConfig = Object.freeze({
     },
 
     opponents: [
-        { id: 'rival-1', name: 'Nova', color: 'red', baseSpeed: 148, skill: 0.88, style: 'steady' },
+        { id: 'rival-1', name: 'Nova', color: 'red', baseSpeed: 138, skill: 0.88, style: 'steady' },
         { id: 'rival-2', name: 'Blaze', color: 'orange', baseSpeed: 160, skill: 0.93, style: 'sprinter' },
         { id: 'rival-3', name: 'Volt', color: 'blue', baseSpeed: 172, skill: 0.97, style: 'closer' }
     ]

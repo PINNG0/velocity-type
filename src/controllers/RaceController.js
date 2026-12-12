@@ -93,7 +93,7 @@ export class RaceController {
         this.visibilityHandler = () => {
             if (document.hidden && this.state.is(GamePhase.RACING)) {
                 Logger.info('race', 'pausa automática (aba oculta)');
-                this.togglePause();
+                this.togglePause({ auto: true });
             }
         };
         document.addEventListener('visibilitychange', this.visibilityHandler);
@@ -181,6 +181,7 @@ export class RaceController {
             this.raceSystem.setTypingSession(this.typingSession);
             TypingDiagnostics.log('race-start', { mode: settings.mode, difficulty: this.activeDifficulty.id || settings.difficulty, targetDistance: setup.targetDistance, phraseCount: phrases.length });
 
+            this.platformStopped = false;
             this.platform.gameplayStart();
             this.ui.playLaunch?.();
             this.audio.startEngine();
@@ -310,12 +311,13 @@ export class RaceController {
         this.ui.flashPhraseComplete();
     }
 
-    togglePause() {
+    // `auto`: pausa por troca de aba/foco. A CrazyGames pede que NÃO se chame gameplayStop nesses casos (ela mesma trata).
+    togglePause({ auto = false } = {}) {
         if (!this.race) return;
 
         if (this.state.is(GamePhase.RACING)) {
             this.state.setPhase(GamePhase.PAUSED);
-            this.platform.gameplayStop();
+            if (!auto) { this.platform.gameplayStop(); this.platformStopped = true; }
             this.race.pause();
             this.typingSession?.pause();
             this.audio.stopEngine();
@@ -332,7 +334,7 @@ export class RaceController {
     resumeRace() {
         if (!this.race || !this.state.is(GamePhase.PAUSED)) return;
         this.state.setPhase(GamePhase.RACING);
-        this.platform.gameplayStart();
+        if (this.platformStopped) { this.platform.gameplayStart(); this.platformStopped = false; } // só se a plataforma foi avisada da parada
         this.race.resume();
         this.typingSession?.resume();
         this.audio.startEngine();

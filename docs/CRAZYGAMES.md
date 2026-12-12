@@ -28,13 +28,12 @@ Fonte: https://docs.crazygames.com/ (requisitos lidos em 16/10/2026). Alvo: **Ba
 
 ## SDK (opcional no Basic, já integrado)
 
-`src/services/CrazyGamesService.js` — só carrega `sdk.crazygames.com` dentro da CrazyGames (ou com `?useLocalSdk=true`); em qualquer outro host não faz nada.
+`src/services/CrazyGamesService.js` — carrega o script oficial (`sdk.crazygames.com`) em qualquer host, como a documentação pede; fora da plataforma o ambiente fica `disabled` e tudo vira "não faz nada". `?sdk=off` desliga. Para testar localmente (`localhost`): `?muteAudio=true` simula o mudo da plataforma.
 - `init` na tela de carregamento, `loadingStart/Stop`
-- `gameplayStart` ao largar/retomar; `gameplayStop` ao pausar, terminar a corrida ou voltar ao menu (pareados; teste garante)
+- `gameplayStart` ao largar/retomar; `gameplayStop` ao pausar (pelo jogador), terminar a corrida ou voltar ao menu (pareados; teste garante). **Pausa automática por troca de aba/foco não chama `gameplayStop`** (a plataforma trata)
 - `happytime` só em recorde ou subida de nível
 - `muteAudio` da plataforma prevalece sobre o botão de som
 - progresso (XP, histórico, metas) no módulo **Data** (nuvem para contas CrazyGames)
-- Para testar localmente: abra o jogo com `?useLocalSdk=true`.
 
 ## Ainda é preciso (Full Launch — só depois de selecionado)
 

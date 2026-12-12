@@ -44,7 +44,7 @@ export class MenuView {
         root.addEventListener('click', event => this.onClick(event));
         // ESC volta do submenu (a pausa da corrida usa o próprio handler, só durante a corrida).
         document.addEventListener('keydown', event => {
-            if (event.key === 'Escape' && this.screen && !root.hidden) { event.preventDefault?.(); this.back(); }
+            if (event.key === 'Escape' && !event.defaultPrevented && this.screen && !root.hidden && !this.ui.dialog?.isOpen) { event.preventDefault?.(); this.back(); }
         });
         const version = this.el('app-version');
         if (version) version.textContent = `Velocity Type v${typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'dev'}`;

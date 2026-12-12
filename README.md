@@ -1,91 +1,93 @@
-# Velocity Type
+::: {align="center"}
+# VELOCITY TYPE
 
-**Velocity Type** é um jogo de corrida single-player em que a velocidade
-do seu carro depende da sua habilidade de digitação. Cada letra digitada
-corretamente contribui para acelerar; sequências sem erros formam combos
-e ativam impulsos de turbo. Erros interrompem o combo e prejudicam seu
-ritmo.
+### Digite. Acelere. Ultrapasse.
 
-O jogo está disponível em **português e inglês** e combina corridas
-contra rivais, configurações de desafio e sistemas de progressão.
+Um jogo de corrida em que cada letra digitada corretamente coloca seu
+carro mais perto da vitória.
 
-> *Typing racing game: every correct letter is your throttle. Chain
-> combos for turbo boosts, pass your rivals and cross the line first.*
+[**▶ JOGAR VELOCITY TYPE**](https://pinng0.github.io/velocity-type/)
+
+**Português · English** · **Single-player**
+:::
 
 ------------------------------------------------------------------------
 
-## Visão geral
+## Sobre o jogo
 
-No Velocity Type, digitar não é apenas uma atividade paralela à corrida:
-é o mecanismo central de movimentação. O jogador acompanha o texto
-apresentado durante a prova e precisa equilibrar velocidade e precisão
-para avançar pela pista e disputar a chegada com os adversários.
+**Velocity Type** combina corrida arcade e digitação. Durante cada
+prova, você precisa digitar os textos apresentados para acelerar, manter
+sequências sem erros para ativar turbos e disputar a chegada contra
+rivais controlados pelo jogo.
 
-Durante as corridas, é possível acompanhar indicadores como velocidade
-de digitação, precisão, erros, combo e posição. Ao terminar, os
-resultados alimentam o histórico e os sistemas de progressão do jogador.
+A proposta é transformar velocidade e precisão de digitação em
+desempenho na pista. Digitar rápido ajuda, mas manter a precisão e
+construir combos também faz diferença.
 
-## Funcionalidades
+## O que você encontra
 
--   **Corridas de digitação:** avance pela pista digitando corretamente
-    os textos apresentados.
--   **Rivais controlados pelo jogo:** dispute a posição e tente cruzar a
-    linha de chegada primeiro.
--   **Distâncias diferentes:** escolha corridas Curta (1 km), Média (2
-    km) ou Longa (5 km).
--   **Níveis de dificuldade:** selecione Fácil, Normal, Difícil, Expert
-    ou a dificuldade automática.
--   **Combos e turbo:** mantenha sequências sem erros para alcançar os
-    marcos de 25, 50 e 100 acertos consecutivos.
--   **Conteúdo em dois idiomas:** jogue em português ou inglês, com
-    frases organizadas por temas.
--   **Regras de digitação:** personalize as regras disponíveis para
-    adequar o desafio à sua preferência.
--   **Progressão:** acumule XP, avance de nível e acompanhe objetivos e
-    conquistas.
--   **Personalização visual:** desbloqueie pinturas para os carros.
--   **Histórico e dados locais:** consulte resultados anteriores e
-    utilize os recursos de exportação e importação disponíveis no jogo.
--   **Navegação por teclado:** utilize as teclas direcionais e Enter
-    para navegar pelos menus.
+  -----------------------------------------------------------------------
+  Recurso                             Descrição
+  ----------------------------------- -----------------------------------
+  **Corridas**                        Dispute provas contra rivais e
+                                      tente cruzar a linha de chegada
+                                      primeiro.
+
+  **Distâncias**                      Escolha entre Curta (1 km), Média
+                                      (2 km) e Longa (5 km).
+
+  **Dificuldade**                     Selecione Fácil, Normal, Difícil,
+                                      Expert ou automática.
+
+  **Digitação**                       Textos em português e inglês,
+                                      organizados por temas.
+
+  **Combos e turbo**                  Sequências sem erros liberam
+                                      impulsos durante a corrida.
+
+  **Regras personalizáveis**          Ajuste as opções de digitação
+                                      disponíveis no jogo.
+
+  **Progressão**                      Ganhe XP, suba de nível e acompanhe
+                                      objetivos e conquistas.
+
+  **Personalização**                  Desbloqueie pinturas para os
+                                      carros.
+
+  **Histórico**                       Consulte resultados e utilize os
+                                      recursos de exportação e importação
+                                      disponíveis.
+  -----------------------------------------------------------------------
 
 ## Como jogar
 
-### 1. Escolha a corrida
+### 1. Prepare sua corrida
 
-Você pode iniciar rapidamente usando as últimas configurações ou abrir a
-configuração da corrida para escolher:
-
-  Configuração   Opções
-  -------------- ----------------------------------------------
-  Distância      Curta (1 km), Média (2 km) e Longa (5 km)
-  Dificuldade    Fácil, Normal, Difícil, Expert ou automática
-  Idioma         Português ou inglês
-  Conteúdo       Temas de frases disponíveis
-  Regras         Opções de personalização da digitação
+Use **Jogar rápido** para começar com as últimas configurações ou acesse
+a configuração da corrida para escolher distância, dificuldade, idioma,
+temas e regras de digitação.
 
 ### 2. Digite para acelerar
 
-Durante a corrida, digite o texto apresentado na tela. Cada letra
-correta contribui para a velocidade do carro. Manter a sequência sem
-erros aumenta o combo e permite alcançar impulsos de turbo.
+Digite o texto exibido na tela. Cada letra correta contribui para a
+velocidade do carro. Mantenha uma sequência sem erros para construir seu
+combo:
 
-    Combo Efeito
+    Combo Impulso
   ------- -------------
        25 Mini turbo
        50 Turbo
       100 Super turbo
 
-Um erro interrompe a sequência atual. Use `Backspace` para corrigir o
-texto quando necessário.
+Um erro interrompe o combo. Você pode usar `Backspace` para corrigir a
+digitação.
 
-### 3. Acompanhe seu desempenho
+### 3. Dispute a chegada
 
-Durante a prova, observe os indicadores de desempenho e sua posição em
-relação aos rivais. Ao concluir, confira o resultado e acompanhe sua
-evolução pelo histórico e pelos recursos de progressão.
+Acompanhe sua velocidade, precisão, erros, combo e posição durante a
+prova. Ao terminar, confira o resultado e acompanhe seu progresso.
 
-### Teclas e controles
+### Controles
 
   Tecla             Ação
   ----------------- -----------------------
@@ -97,15 +99,14 @@ evolução pelo histórico e pelos recursos de progressão.
 
 ------------------------------------------------------------------------
 
-## Executar localmente
+## Executar o projeto localmente
 
 ### Requisitos
 
--   **Node.js:** versão `^20.19` ou `>=22.12`, conforme a exigência do
-    Vite 7.
+-   **Node.js:** `^20.19` ou `>=22.12` (requisito do Vite 7).
 -   **npm:** instalado junto com o Node.js.
 
-Para conferir as versões instaladas:
+Confira as versões instaladas:
 
 ``` bash
 node --version
@@ -114,7 +115,7 @@ npm --version
 
 ### Instalação
 
-Clone o repositório e entre na pasta do projeto:
+Clone o repositório e entre na pasta:
 
 ``` bash
 git clone https://github.com/PINNG0/velocity-type.git
@@ -127,209 +128,198 @@ Instale as dependências:
 npm ci
 ```
 
-### Iniciar o servidor de desenvolvimento
+### Iniciar em modo de desenvolvimento
 
 ``` bash
 npm run dev
 ```
 
-Por padrão, o Vite disponibiliza o jogo em:
+Abra o endereço informado pelo Vite. Por padrão:
 
 ``` text
 http://localhost:5173
 ```
 
-### Outros comandos
+### Comandos disponíveis
 
   -----------------------------------------------------------------------
-  Comando                             Finalidade
+  Comando                             O que faz
   ----------------------------------- -----------------------------------
   `npm run dev`                       Inicia o servidor de
-                                      desenvolvimento
+                                      desenvolvimento.
 
-  `npm test`                          Executa os testes automatizados
+  `npm test`                          Executa os testes automatizados.
 
-  `npm run verify`                    Verifica sintaxe, testes e build
-                                      limpo, incluindo o conteúdo de
-                                      `dist/`
+  `npm run verify`                    Verifica sintaxe, executa os testes
+                                      e valida um build limpo e seu
+                                      conteúdo.
 
   `npm run build`                     Gera a versão de produção na pasta
-                                      `dist/`
+                                      `dist/`.
 
   `npm run preview`                   Executa uma prévia local da versão
-                                      compilada
+                                      compilada.
 
   `npm run cleanup`                   Remove arquivos antigos de versões
-                                      anteriores, quando encontrados
+                                      anteriores, quando encontrados.
   -----------------------------------------------------------------------
 
-> O comando `npm run cleanup` é voltado à limpeza de arquivos antigos
-> após extrair uma versão atualizada sobre uma pasta já existente. Não é
-> necessário executá-lo em toda inicialização.
+> `npm run cleanup` é útil principalmente quando uma versão nova é
+> extraída sobre uma pasta antiga. Não é necessário executá-lo a cada
+> inicialização.
 
 ------------------------------------------------------------------------
 
 ## Testes e validação
 
-O projeto possui testes automatizados para verificar diferentes partes
-do jogo, incluindo domínio, corrida, digitação, interface, progressão,
+O projeto possui testes automatizados para diferentes áreas, incluindo
+lógica de domínio, corrida, digitação, interface, progressão,
 armazenamento e estabilidade.
 
-Para executar a suíte de testes:
+Para executar os testes:
 
 ``` bash
 npm test
 ```
 
-Para executar a verificação mais abrangente disponível no projeto:
+Para executar a verificação mais abrangente configurada no projeto:
 
 ``` bash
 npm run verify
 ```
 
-A verificação inclui análise de sintaxe, execução dos testes e geração
-de um build limpo, além da conferência dos arquivos produzidos em
-`dist/`.
+Antes de publicar alterações, execute a verificação e confira se todos
+os testes e a geração do build terminam corretamente.
 
-Antes de publicar uma alteração, é recomendado executar `npm run verify`
-e conferir o resultado.
+## Organização do código
 
-------------------------------------------------------------------------
-
-## Estrutura do projeto
-
-O código é organizado por responsabilidades para separar regras do jogo,
-lógica de corrida, interface e recursos de suporte.
+O projeto separa as regras centrais do jogo, os sistemas de execução, a
+interface e os recursos de suporte.
 
 ``` text
 velocity_type/
+├── .github/
+│   └── workflows/        # Automação de build e publicação
 ├── docs/                 # Documentação técnica e notas da beta
 ├── public/
 │   └── data/
-│       └── words/        # Conteúdo textual das corridas
+│       └── words/        # Textos utilizados nas corridas
 ├── scripts/              # Scripts auxiliares
 ├── src/
-│   ├── config/           # Configurações de jogo, modos e progressão
+│   ├── config/           # Configurações, modos e progressão
 │   ├── controllers/      # Fluxos de controle e entrada
 │   ├── core/             # Ciclo principal, estado e eventos
-│   ├── domain/           # Entidades e regras centrais do jogo
-│   ├── i18n/             # Traduções e idiomas
-│   ├── rendering/        # Desenho da pista, carros e efeitos
-│   ├── services/         # Persistência, áudio, conteúdo e integrações
-│   ├── systems/          # Sistemas de corrida e digitação
-│   └── ui/               # Telas, componentes e interface
-└── tests/                # Testes automatizados
+│   ├── domain/            # Entidades e regras centrais do jogo
+│   ├── i18n/              # Traduções e idiomas
+│   ├── rendering/         # Pista, carros e efeitos visuais
+│   ├── services/          # Armazenamento, áudio, conteúdo e integrações
+│   ├── systems/           # Sistemas de corrida e digitação
+│   └── ui/                # Telas, componentes e estilos
+└── tests/                 # Testes automatizados
 ```
 
-### Responsabilidades principais
+### Principais responsabilidades
 
--   **`config/`** concentra parâmetros e definições utilizadas pelo
-    jogo.
--   **`controllers/`** coordena ações do jogador, configurações e fluxo
-    das corridas.
--   **`core/`** contém a infraestrutura central, como ciclo do jogo,
-    estado e comunicação por eventos.
--   **`domain/`** reúne entidades e regras do domínio, mantendo a lógica
-    principal separada da interface.
--   **`systems/`** implementa sistemas responsáveis pelo funcionamento
-    da corrida e da digitação.
--   **`services/`** reúne serviços de suporte, como armazenamento,
-    áudio, conteúdo, registros e integração com a CrazyGames.
--   **`rendering/`** cuida da representação visual da pista, dos carros
-    e dos efeitos.
--   **`i18n/`** mantém os textos traduzidos para português e inglês.
--   **`ui/`** contém as telas e os componentes da interface.
--   **`public/data/`** armazena dados carregados pelo jogo, incluindo os
+-   **`config/`** --- parâmetros do jogo, modos, progressão e interface.
+-   **`controllers/`** --- coordenação das entradas e dos fluxos de
+    corrida.
+-   **`core/`** --- infraestrutura central, ciclo do jogo, estado e
+    eventos.
+-   **`domain/`** --- entidades e regras principais, separadas da
+    interface.
+-   **`systems/`** --- funcionamento dos sistemas de corrida e
+    digitação.
+-   **`services/`** --- armazenamento, backup, XP, áudio, conteúdo,
+    registros e integração com a CrazyGames.
+-   **`rendering/`** --- desenho da pista, cenário, carros e efeitos.
+-   **`i18n/`** --- textos em português e inglês.
+-   **`ui/`** --- telas, componentes e elementos da interface.
+-   **`public/data/`** --- dados utilizados pelo jogo, incluindo os
     textos das corridas.
--   **`tests/`** reúne os testes automatizados.
-
-------------------------------------------------------------------------
+-   **`tests/`** --- testes automatizados das funcionalidades e dos
+    fluxos do projeto.
 
 ## Conteúdo das corridas
 
-As frases utilizadas nas corridas ficam em:
+As frases utilizadas no jogo ficam em:
 
 ``` text
 public/data/words/phrases.json
 ```
 
-O conteúdo é organizado por idioma e tema. Para adicionar ou editar
-frases, altere esse arquivo respeitando a estrutura existente e execute:
+O arquivo organiza o conteúdo por idioma e tema. Para adicionar ou
+editar frases, mantenha a estrutura existente e execute:
 
 ``` bash
 npm test
 ```
 
-Os testes verificam aspectos do conteúdo, incluindo duplicatas e
-tamanhos das frases.
-
-------------------------------------------------------------------------
+Os testes verificam aspectos do conteúdo, incluindo duplicatas e tamanho
+das frases.
 
 ## Documentação adicional
 
-O repositório também possui documentação específica para assuntos
-técnicos e de publicação:
-
   -----------------------------------------------------------------------
-  Arquivo                             Conteúdo
+  Arquivo                             Descrição
   ----------------------------------- -----------------------------------
-  `docs/ARCHITECTURE.md`              Organização interna,
-                                      responsabilidades, fluxos, dados
-                                      salvos e registros
+  `docs/ARCHITECTURE.md`              Arquitetura, responsabilidades,
+                                      fluxos, dados salvos e logs.
 
-  `docs/BETA_CHECKLIST.md`            Lista de verificações para a versão
-                                      beta
+  `docs/BETA_CHECKLIST.md`            Verificações para a versão beta.
 
-  `docs/CRAZYGAMES.md`                Requisitos e orientações
-                                      relacionados à plataforma
-                                      CrazyGames
+  `docs/CRAZYGAMES.md`                Requisitos e orientações para a
+                                      plataforma CrazyGames.
 
-  `CHANGELOG.md`                      Histórico de alterações do projeto
+  `CHANGELOG.md`                      Histórico geral de alterações.
 
-  `docs/releases/`                    Notas específicas de cada versão
+  `docs/releases/`                    Notas específicas de cada versão.
   -----------------------------------------------------------------------
-
-------------------------------------------------------------------------
 
 ## Depuração
 
-Durante o desenvolvimento, é possível consultar os registros do jogo
-pelo console do navegador:
+Durante o desenvolvimento, os registros do jogo podem ser consultados no
+console do navegador:
 
 ``` javascript
 velocityType.logs()
 ```
 
-O projeto também disponibiliza mecanismos de diagnóstico para auxiliar
-na investigação de problemas durante a execução local.
-
-------------------------------------------------------------------------
+O projeto também possui mecanismos de diagnóstico para ajudar a
+investigar problemas durante a execução local.
 
 ## Estado do projeto
 
-O Velocity Type está em desenvolvimento na linha **0.3.0-beta**. Versões
-beta podem receber correções, ajustes de equilíbrio e melhorias antes de
-uma versão estável.
+O Velocity Type está na linha de desenvolvimento **0.3.0-beta**. Como se
+trata de uma versão beta, ajustes, correções e melhorias ainda podem ser
+realizados.
 
-Consulte o `CHANGELOG.md` e a pasta `docs/releases/` para acompanhar as
-alterações registradas em cada versão.
+Consulte o [`CHANGELOG.md`](CHANGELOG.md) e a pasta
+[`docs/releases/`](docs/releases/) para acompanhar as alterações
+registradas.
 
 ## Relatar problemas
 
-Ao relatar um problema, procure incluir:
+Ao informar um problema, inclua, sempre que possível:
 
 -   Navegador e sistema operacional utilizados.
--   Etapas necessárias para reproduzir o problema.
+-   Passos para reproduzir o problema.
 -   O comportamento esperado.
 -   O que aconteceu de fato.
--   Mensagens de erro relevantes, quando disponíveis.
+-   Mensagens de erro relevantes.
 
-Evite compartilhar dados pessoais ou arquivos de backup que contenham
+Não compartilhe dados pessoais ou arquivos de backup que contenham
 informações que você não deseja tornar públicas.
-
-------------------------------------------------------------------------
 
 ## Licença
 
-Consulte o arquivo [`LICENSE`](LICENSE) na raiz do repositório para
-conhecer os termos de uso e distribuição do projeto.
+Consulte o arquivo [`LICENSE`](LICENSE), na raiz do repositório, para
+conhecer os termos de uso e distribuição.
+
+------------------------------------------------------------------------
+
+::: {align="center"}
+**Velocity Type** · Digitação que vira velocidade.
+
+[Jogar agora](https://pinng0.github.io/velocity-type/) · [Repositório no
+GitHub](https://github.com/PINNG0/velocity-type)
+:::
